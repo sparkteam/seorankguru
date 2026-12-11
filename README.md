@@ -1,33 +1,38 @@
-# SEO Rank Guru — fast static website
+# SEO Rank Guru
 
-Custom **HTML/CSS** site (no WordPress, no JS frameworks). Tuned for fast loads: system fonts, one stylesheet, minimal JavaScript (mobile menu only).
+Educational site for SEO, AI search, blogging, WordPress, and digital marketing. The live site is static HTML on Cloudflare Pages. WordPress is not connected to this domain.
 
-## Pages
+## Edit content
 
-- `index.html` — Home
-- `services.html`, `blog.html`, `about.html`, `contact.html`
-- `articles/` — sample blog posts
+- Articles: `src/content/articles.mjs`
+- Hubs, resources, policies, author: `src/content/site.mjs`
+- Design: `css/site.css`
+- Behavior: `js/site.js`
 
-## Local preview
+Rebuild:
 
-Open `index.html` in a browser, or:
+```powershell
+node src/build.mjs
+```
+
+Preview:
 
 ```powershell
 npx --yes serve .
 ```
 
-## GitHub Pages
+Open `http://localhost:3000/`. Absolute paths such as `/css/site.css` need a local server. Opening `index.html` as a file will not load them.
 
-Repo **Settings → Pages →** branch `main`, folder **`/` (root)**.
+## Deploy
 
-## Old WordPress mirror
-
-The previous Wayback export lives locally in `archive/wayback-site/` (gitignored) if you still need reference HTML.
-
-## Deploy updates
+This replaces the live site. Read `migration-inventory.md` first.
 
 ```powershell
-git add -A
-git commit -m "Update site"
-git push
+npx wrangler pages deploy . --project-name=seorankguru --branch=main --commit-dirty=true
 ```
+
+Newsletter and contact forms post to FormSubmit for `info@seorankguru.com`. The first submission must be confirmed from that inbox.
+
+## Add an article
+
+Add an object to `articles` with `slug`, `title`, `description`, `section`, `hub`, `tags`, `published`, `updated`, `excerpt`, `summary`, `figure`, `sources`, `related`, and `body`. Run the build. The homepage counts, blog, hubs, sitemap, and search index update from that list.

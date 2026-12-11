@@ -1,5 +1,7 @@
 node_modules/
+.wrangler/
 .DS_Store
 Thumbs.db
 *.log
 archive/wayback-site/
+site/
