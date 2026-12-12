@@ -214,7 +214,7 @@ function footer() {
       <a href="/content-updates/">Content updates</a>
     </div>
   </footer>
-  <script src="/js/site.js" defer></script>`;
+  <script src="/js/site.js?v=2" defer></script>`;
 }
 
 function layout({ title, description, path, body, graph, robots, current }) {
@@ -241,7 +241,7 @@ function layout({ title, description, path, body, graph, robots, current }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/site.css?v=2">
   <link rel="alternate" type="application/rss+xml" title="SEO Rank Guru" href="${site}/rss.xml">
   ${jsonLd(graph)}
 </head>
@@ -811,9 +811,14 @@ function rss() {
   write("rss.xml", `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>SEO Rank Guru</title><link>${site}/</link><description>Practical guides on SEO, AI search, blogging, and digital growth.</description>${items}</channel></rss>`);
 }
 
-function sitemap(urls) {
-  const body = urls.map((url) => `<url><loc>${site}${url.loc}</loc><lastmod>${url.lastmod}</lastmod></url>`).join("");
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`);
+function urlset(urls) {
+  const body = urls.map((url) => `  <url>\n    <loc>${site}${url.loc}</loc>\n    <lastmod>${url.lastmod}</lastmod>\n  </url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+function sitemapIndex(files) {
+  const body = files.map((file) => `  <sitemap>\n    <loc>${site}/${file.name}</loc>\n    <lastmod>${file.lastmod}</lastmod>\n  </sitemap>`).join("\n");
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`);
 }
 
 function cleanup() {
@@ -858,13 +863,32 @@ resources.forEach((resource) => addIndex({ title: resource.title, url: resource.
 [{ title: "About", url: "/about/", text: "About SEO Rank Guru", category: "About" }, { title: "Meet the author", url: author.url, text: author.summary, category: "Author" }, { title: "Contact", url: "/contact/", text: "Email SEO Rank Guru", category: "Contact" }, { title: "Newsletter", url: "/newsletter/", text: "Subscribe for practical notes", category: "Newsletter" }].forEach((page) => addIndex({ ...page, type: "Page" }));
 write("search-index.json", JSON.stringify(index));
 
-const urls = [{ loc: "/", lastmod: updated }];
-hubs.forEach((hub) => urls.push({ loc: hub.path, lastmod: updated }));
-articles.forEach((article) => urls.push({ loc: article.url, lastmod: article.updated }));
-resources.forEach((resource) => urls.push({ loc: resource.path, lastmod: updated }));
-policies.forEach((policy) => urls.push({ loc: policy.path, lastmod: updated }));
-["/about/", "/author/musfiqur-rahman-shohel/", "/contact/", "/blog/", "/categories/", "/resources/", "/tools/", "/newsletter/"].forEach((loc) => urls.push({ loc, lastmod: updated }));
-sitemap(urls);
+const posts = articles.map((article) => ({ loc: article.url, lastmod: article.updated }));
+const categories = hubs.map((hub) => ({ loc: hub.path, lastmod: updated }));
+const resourceUrls = resources.map((resource) => ({ loc: resource.path, lastmod: updated }));
+const pages = [
+  { loc: "/", lastmod: updated },
+  { loc: "/about/", lastmod: updated },
+  { loc: author.url, lastmod: updated },
+  { loc: "/contact/", lastmod: updated },
+  { loc: "/blog/", lastmod: updated },
+  { loc: "/categories/", lastmod: updated },
+  { loc: "/resources/", lastmod: updated },
+  { loc: "/tools/", lastmod: updated },
+  { loc: "/newsletter/", lastmod: updated },
+  ...policies.map((policy) => ({ loc: policy.path, lastmod: updated }))
+];
+const newest = (list) => list.reduce((latest, item) => (item.lastmod > latest ? item.lastmod : latest), updated);
+write("post-sitemap.xml", urlset(posts));
+write("page-sitemap.xml", urlset(pages));
+write("category-sitemap.xml", urlset(categories));
+write("resource-sitemap.xml", urlset(resourceUrls));
+sitemapIndex([
+  { name: "post-sitemap.xml", lastmod: newest(posts) },
+  { name: "page-sitemap.xml", lastmod: newest(pages) },
+  { name: "category-sitemap.xml", lastmod: newest(categories) },
+  { name: "resource-sitemap.xml", lastmod: newest(resourceUrls) }
+]);
 rss();
 
 const redirects = [
@@ -890,7 +914,7 @@ const redirects = [
   "/about/ /about/ 200"
 ];
 write("_redirects", redirects.filter((line) => !line.includes(" 200")).join("\n") + "\n");
-write("robots.txt", `User-agent: *\nAllow: /\n`);
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 write("_headers", `/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/css/*\n  Cache-Control: public, max-age=604800\n\n/js/*\n  Cache-Control: public, max-age=604800\n\n/assets/*\n  Cache-Control: public, max-age=2592000\n`);
 
 console.log(`Built ${articles.length} articles, ${hubs.length} hubs, ${resources.length} resources.`);
