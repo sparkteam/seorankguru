@@ -1,23 +1,16 @@
 /*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/sitemap.xml
-  X-Robots-Tag: all
+/
+  X-Robots-Tag: noindex, nofollow
 
-/post-sitemap.xml
-  X-Robots-Tag: all
+/*/
+  X-Robots-Tag: noindex, nofollow
 
-/page-sitemap.xml
-  X-Robots-Tag: all
-
-/category-sitemap.xml
-  X-Robots-Tag: all
-
-/resource-sitemap.xml
-  X-Robots-Tag: all
+/*.html
+  X-Robots-Tag: noindex, nofollow
 
 /css/*
   Cache-Control: public, max-age=604800

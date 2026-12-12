@@ -915,6 +915,6 @@ const redirects = [
 ];
 write("_redirects", redirects.filter((line) => !line.includes(" 200")).join("\n") + "\n");
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
-write("_headers", `/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/sitemap.xml\n  X-Robots-Tag: all\n\n/post-sitemap.xml\n  X-Robots-Tag: all\n\n/page-sitemap.xml\n  X-Robots-Tag: all\n\n/category-sitemap.xml\n  X-Robots-Tag: all\n\n/resource-sitemap.xml\n  X-Robots-Tag: all\n\n/css/*\n  Cache-Control: public, max-age=604800\n\n/js/*\n  Cache-Control: public, max-age=604800\n\n/assets/*\n  Cache-Control: public, max-age=2592000\n`);
+write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/\n  X-Robots-Tag: noindex, nofollow\n\n/*/\n  X-Robots-Tag: noindex, nofollow\n\n/*.html\n  X-Robots-Tag: noindex, nofollow\n\n/css/*\n  Cache-Control: public, max-age=604800\n\n/js/*\n  Cache-Control: public, max-age=604800\n\n/assets/*\n  Cache-Control: public, max-age=2592000\n`);
 
 console.log(`Built ${articles.length} articles, ${hubs.length} hubs, ${resources.length} resources.`);
