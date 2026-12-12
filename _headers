@@ -4,6 +4,21 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/sitemap.xml
+  X-Robots-Tag: all
+
+/post-sitemap.xml
+  X-Robots-Tag: all
+
+/page-sitemap.xml
+  X-Robots-Tag: all
+
+/category-sitemap.xml
+  X-Robots-Tag: all
+
+/resource-sitemap.xml
+  X-Robots-Tag: all
+
 /css/*
   Cache-Control: public, max-age=604800
 
