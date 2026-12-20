@@ -1,3 +1,5 @@
+import { nextArticles } from "./articles-next.mjs";
+
 const starter = { title: "SEO Starter Guide — Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" };
 const helpful = { title: "Creating helpful, reliable, people-first content — Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" };
 const aiGuide = { title: "Google’s guide to optimizing for generative AI features on Google Search", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" };
@@ -17,57 +19,55 @@ export const articles = [
     hub: "/seo/fundamentals/",
     tags: ["fundamentals", "seo"],
     published: "2023-01-24",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     featured: 1,
     excerpt: "A plain explanation of crawl, index, and rank — and a first-month plan that does not promise positions.",
     summary: "Search engine optimization is how you make a website eligible to be found for queries it truly answers. This guide explains the moving parts and a sensible order of work.",
     figure: "Crawl, then index, then a page that matches the query.",
-    sources: [starter, helpful, searchConsole],
-    related: ["on-page-seo", "technical-seo-checklist", "keyword-research"],
+    sources: [starter, helpful, searchConsole, aiGuide],
+    related: ["how-google-search-works", "on-page-seo", "technical-seo-checklist", "google-search-console"],
     body: `
-<p class="note"><strong>About this guide.</strong> An earlier article, “What is SEO,” was published on this site on 24 January 2023. The full original text is not on the live site, and the Wayback Machine was unavailable while this version was prepared. This is a new guide on the same subject.</p>
-<h2>A direct definition</h2>
-<p>SEO is the practice of improving a website so search engines can find its pages and show them to people whose queries those pages answer. The usual goal is unpaid visits from search results. Those visits are often called organic traffic.</p>
-<p>SEO is not a switch that forces a ranking. Other sites answer the same question. Ranking systems change. A page can be well built and still sit below a source readers already trust.</p>
-<h2>How a search engine uses your site</h2>
-<p>Three jobs come before a ranking conversation.</p>
+<p>SEO is the work of making a useful page crawlable, worth storing, and a fair match for the query it actually answers. The usual goal is unpaid visits from search results, often called organic traffic. It is not a switch that forces a ranking. Other sites answer the same question, ranking systems change, and a careful page can still sit below a source readers already trust.</p>
+<p class="note"><strong>About this guide.</strong> An earlier article, “What is SEO,” was published on this site on 24 January 2023. The full original text is not on the live site. This is a new guide on the same subject.</p>
+<h2>What has to happen before a ranking?</h2>
 <ol>
-<li><strong>Crawl.</strong> A crawler requests URLs and follows links. A page blocked in robots.txt, trapped in a redirect loop, or linked from nowhere may never be seen.</li>
-<li><strong>Index.</strong> The system stores the page if it considers the URL worth keeping. A noindex tag, a duplicate, or a thin page can stay out.</li>
-<li><strong>Rank.</strong> When someone searches, the system picks indexed pages that seem relevant and useful. Your title, content, links, and the query itself all play a part. The exact formula is not published.</li>
+<li><strong>Crawl.</strong> A crawler requests the URL and follows links. A page blocked in <a href="/articles/robots-txt.html">robots.txt</a>, stuck in a redirect loop, or linked from nowhere may never be fetched.</li>
+<li><strong>Index.</strong> The system stores the URL if it is worth keeping. A noindex tag, a duplicate, or a thin page can stay out. A <a href="/articles/xml-sitemaps.html">sitemap</a> is only a hint about which URLs you want considered.</li>
+<li><strong>Rank.</strong> For a query, the system picks indexed pages that seem relevant and useful. The title, the page, the links, and the query all play a part. The formula is not published.</li>
 </ol>
-<p>Google’s SEO Starter Guide is the primary public introduction to this process. Read it alongside any third-party tutorial, including this one.</p>
-<h2>The parts you can actually work on</h2>
+<p>Google’s SEO Starter Guide is the public introduction. <a href="/articles/how-google-search-works.html">How Google Search works</a> is the longer version of those three jobs. Read both beside this page, not instead of the docs.</p>
+<h2>Which parts can you actually change?</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Part</th><th>You control</th><th>You do not control</th></tr></thead>
+<thead><tr><th>Part</th><th>You control</th><th>You do not control</th><th>Start here</th></tr></thead>
 <tbody>
-<tr><td>Technical SEO</td><td>Status codes, sitemaps, canonicals, mobile pages, HTTPS</td><td>How often a crawler returns</td></tr>
-<tr><td>On-page SEO</td><td>Titles, headings, answers, internal links, media</td><td>Which query a person types next</td></tr>
-<tr><td>Off-page SEO</td><td>Pages worth citing, and how you ask for a reference</td><td>Whether another site links</td></tr>
+<tr><td>Technical SEO</td><td>Status codes, sitemaps, canonicals, HTTPS</td><td>How often a crawler returns</td><td><a href="/articles/technical-seo-checklist.html">Technical checklist</a></td></tr>
+<tr><td>On-page SEO</td><td>Titles, headings, the answer, internal links, media</td><td>The next query a person types</td><td><a href="/articles/on-page-seo.html">On-page SEO</a></td></tr>
+<tr><td>Off-page SEO</td><td>A page worth citing, and a normal request</td><td>Whether another site links</td><td><a href="/articles/what-is-off-page-seo.html">Off-page SEO</a></td></tr>
 </tbody>
 </table></div>
-<h2>A first month, in order</h2>
+<h2>What should the first month look like?</h2>
 <ol>
-<li>Pick one audience and one subject. Write it in a sentence.</li>
-<li>Verify the site in Google Search Console and Bing Webmaster Tools.</li>
-<li>Make sure the important URLs return 200, use HTTPS, and are linked from the homepage or a hub.</li>
-<li>Publish or improve a small set of pages that each answer one question.</li>
-<li>Write titles that say what the page is, not a stack of synonyms.</li>
-<li>Look at queries after a few weeks. Improve the page that is almost relevant before you invent a new URL.</li>
+<li>Write one audience and one subject in a sentence.</li>
+<li>Verify the site in <a href="/articles/google-search-console.html">Search Console</a> and in Bing Webmaster Tools.</li>
+<li>Make the important URLs return 200, use HTTPS, and sit in the navigation or a hub.</li>
+<li>Publish a few pages that each answer one question. If two drafts answer the same question, publish one and redirect the extra URL.</li>
+<li>Write <a href="/articles/title-tags.html">titles</a> that say what the page is.</li>
+<li>After a few weeks, read the queries. Improve the page that is almost relevant before you invent a new URL.</li>
 </ol>
-<div class="tip"><strong>Tip.</strong> If two drafts would answer the same question, publish one. Point any extra URL at it with a single redirect.</div>
-<h2>What to ignore at the start</h2>
+<h2>What should you ignore at the start?</h2>
 <ul>
 <li>Guaranteed page-one offers.</li>
-<li>Keyword density targets.</li>
+<li>Keyword-density targets.</li>
 <li>Buying links.</li>
-<li>A large tool subscription before Search Console is even installed.</li>
-<li>Advice that treats AI citations as something you can demand.</li>
+<li>A large tool subscription before Search Console is installed.</li>
+<li>A service that treats an AI citation as something you can demand. Google’s own guide says generative features on Search are still SEO.</li>
 </ul>
 <h2>Questions people ask first</h2>
 <div class="faq">
-<details><summary>How long does SEO take?</summary><p>New pages can be crawled quickly and still take months to earn steady visits. Technical fixes sometimes show up in coverage reports sooner than content does in rankings. Treat the work as ongoing.</p></details>
-<details><summary>Is SEO dead because of AI answers?</summary><p>No. Google’s own documentation says its generative features on Search rely on core ranking systems and indexed pages. AI changes how some answers are displayed. It does not remove the need for a crawlable, useful page.</p></details>
+<details><summary>How long does SEO take?</summary><p>A new page can be crawled quickly and still take months to earn steady visits. A technical fix can show up in a coverage report sooner than a rewrite shows up in rankings. Treat the work as ongoing.</p></details>
+<details><summary>Is SEO dead because of AI answers?</summary><p>No. Google’s documentation says those Search features rely on core ranking systems and indexed pages. The display changed. The need for a crawlable, useful page did not.</p></details>
+<details><summary>Do I need a tool on day one?</summary><p>Search Console, yes. A paid suite, no. Add a crawler when you can no longer open every important URL yourself.</p></details>
 </div>`
   },
   {
@@ -78,42 +78,51 @@ export const articles = [
     hub: "/seo/on-page-seo/",
     tags: ["on-page-seo", "seo"],
     published: "2023-11-05",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     featured: 5,
-    excerpt: "Titles, intent, headings, and internal links — the parts of SEO that live on the page itself.",
-    summary: "On-page SEO is everything you improve on one URL so it answers a specific query clearly. It includes the words, the structure, and the basic experience of reading the page.",
+    excerpt: "One URL, one job: title, headings, links, and media that answer the query someone typed.",
+    summary: "On-page SEO is the work on a single URL you control. This guide is the order: intent, title, headings, links, and images — and the parts that belong to technical SEO instead.",
     figure: "One URL, one intent, one clear title.",
-    sources: [starter, helpful],
-    related: ["what-is-seo", "keyword-research", "10-seo-best-practices"],
+    sources: [starter, helpful, { title: "Influencing title links — Google Search Central", url: "https://developers.google.com/search/docs/appearance/title-link" }],
+    related: ["title-tags", "image-seo", "internal-linking", "keyword-research"],
     body: `
-<p class="note"><strong>About this guide.</strong> A shorter on-page SEO article has lived on this site, and an earlier WordPress article, “What is On-Page SEO?”, was dated 5 November 2023. The full old text was not recoverable. This version keeps the same subject and expands the explanation.</p>
-<h2>Definition</h2>
-<p>On-page SEO is the set of changes you make on a page you control. The title, the main heading, the order of sections, the internal links, the images, and the speed of that template all sit here. Links from other websites are off-page. Server rules that block crawling are technical. The line is practical, not sacred: a broken template can ruin on-page work.</p>
-<h2>Start with intent</h2>
-<p>Read the query as a job. “What is on-page SEO?” asks for a definition. “On-page SEO checklist” asks for steps. “On-page SEO services” asks for a provider. One URL can mention neighboring jobs. It should win the one it chose.</p>
-<p>Look at the current results before you draft. Note the format that already satisfies people: a definition, a tutorial, a comparison, or a product page. Match the format if it is what the reader needs. Do not copy the pages.</p>
-<h2>Title and H1</h2>
-<p>The title element is the usual blue link. The H1 is the heading on the page. They can match. They should not be a list of every variant you hope to rank for.</p>
-<ul>
-<li>Say the topic in ordinary words.</li>
-<li>Put the specific subject first.</li>
-<li>Leave room for a page that is updated later. Dates in titles go stale.</li>
-</ul>
-<h2>Structure that can be scanned</h2>
-<p>Use H2s for the real sections and H3s inside them. Open a section with the answer, then the detail. A reader who arrived from search should not have to survive three anecdotes before the definition.</p>
-<div class="tip"><strong>Tip.</strong> If you cannot write the H2s before the draft, you do not know the page yet. Go back to the question.</div>
-<h2>Internal links and media</h2>
-<p>Link to the next page a serious reader needs, with anchor text that describes that page. Alt text should describe an image that carries information. Decorative icons can have empty alt text.</p>
-<p>Name files in a readable way if you can. A screenshot of a settings panel is more useful than a stock photo of a laptop, and it needs a caption if the reader must notice a specific control.</p>
-<h2>A single-page pass</h2>
+<p>On-page SEO is the set of changes on a URL you control so that URL answers one query. The title, the H1, the order of the sections, the links to your other pages, and the images all sit here. A link from someone else’s site is off-page. A robots rule that blocks the URL is technical. The split is practical: if you can fix it by editing this page, it is on-page.</p>
+<p class="note"><strong>About this guide.</strong> A shorter on-page article has lived on this site, and an earlier WordPress article, “What is On-Page SEO?”, was dated 5 November 2023. The full old text was not recoverable. This version keeps that subject and adds the decisions the short page skipped.</p>
+<h2>Which job is this URL for?</h2>
+<p>Read the query as a job. “What is on-page SEO?” wants a definition. “On-page SEO checklist” wants steps. “On-page SEO services” wants a provider. One page can mention a neighbor. It should win the job it chose. If two drafts would satisfy the same person, publish one. <a href="/articles/keyword-research.html">Keyword research</a> is how you notice that collision before you create the second URL.</p>
+<p>Look at the current results only to see the format readers already accept: a definition, a tutorial, a comparison, or a product page. Match the format when it is what the reader needs. Do not copy the pages.</p>
+<h2>What do you edit, and what do you leave alone?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>On this URL</th><th>The job</th><th>A common waste of time</th></tr></thead>
+<tbody>
+<tr><td>Title and H1</td><td>Promise the same page</td><td>A stack of synonyms, or a title that describes a different article</td></tr>
+<tr><td>Opening paragraph</td><td>Answer the question</td><td>Three sentences about why the topic is important</td></tr>
+<tr><td>H2s</td><td>The next questions a serious reader has</td><td>Headings that repeat the keyword and add nothing</td></tr>
+<tr><td>Internal links</td><td>The next page they need</td><td>A footer dump of every URL on the site</td></tr>
+<tr><td>Images</td><td>Information the paragraph does not carry</td><td>A stock photo with keywords in the alt text</td></tr>
+</tbody>
+</table></div>
+<h2>How should the title and the H1 relate?</h2>
+<p>The title element is the usual blue link. The H1 is the heading on the page. They should make the same promise. They do not have to be identical. Google may rewrite a title that does not describe the page. The detail is in <a href="/articles/title-tags.html">how to write title tags</a>. Put the specific subject in ordinary words. A year in the title goes stale the month you forget to change it.</p>
+<h2>What belongs under the headings?</h2>
+<p>Open each section with the answer, then the limit or the step. A reader from search should not survive an anecdote before the definition. If you cannot list the H2s before the draft, you do not know the page yet.</p>
+<p>Link with words that describe the destination. <a href="/articles/internal-linking.html">Internal linking</a> is that choice, not a quota of links per hundred words. For pictures, follow <a href="/articles/image-seo.html">image SEO</a>: a true alt, a file that fits the column, and no text that exists only inside the image.</p>
+<h2>What is the pass before you publish?</h2>
 <ol>
-<li>One intent.</li>
+<li>One intent, written in a sentence.</li>
 <li>A title and H1 that state it.</li>
-<li>A definition or result near the top.</li>
-<li>Sections that cover the objections and the steps.</li>
-<li>Links to your own related guides.</li>
-<li>A last look on a phone.</li>
-</ol>`
+<li>The answer in the first paragraph.</li>
+<li>Sections for the objections and the steps.</li>
+<li>Links to the next guide, not to a synonym of this one.</li>
+<li>A read on a phone, where a banner often hides the answer.</li>
+</ol>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Is on-page SEO just keywords in the copy?</summary><p>No. Repeating a phrase does not make the page the right result. The page has to be the thing the query asked for, and the title has to say so without a list of variants.</p></details>
+<details><summary>How many words does a page need?</summary><p>Enough to answer the question and its real follow-ups. A definition can be short. A tutorial that skips a step is short in the wrong way. Matching a competitor’s word count is not a requirement.</p></details>
+<details><summary>Should I optimize the meta description in the same pass?</summary><p>Write one you would be glad to see as the snippet. Google often writes its own. Do not treat the description as a ranking lever, and do not paste the title into it.</p></details>
+</div>`
   },
   {
     slug: "what-is-off-page-seo",
@@ -123,35 +132,40 @@ export const articles = [
     hub: "/seo/off-page-seo/",
     tags: ["off-page-seo", "link-building", "seo"],
     published: "2024-02-26",
-    updated: "2026-12-12",
-    excerpt: "Links and mentions can support a page. Schemes that exist only to pass rankings are a spam risk.",
-    summary: "Off-page SEO covers references you do not fully control: links, mentions, and the credibility of the sites that cite you.",
+    updated: "2026-12-14",
+    index: true,
+    excerpt: "References from other sites can support a page. Schemes that exist only to pass rankings are a spam risk.",
+    summary: "Off-page SEO is reputation you do not fully control: links, mentions, and whether the citing page makes sense. This guide separates a useful reference from a scheme.",
     figure: "Other sites point to a page because it is useful to their readers.",
-    sources: [spam, starter],
-    related: ["what-is-seo", "10-seo-best-practices", "on-page-seo"],
+    sources: [spam, starter, helpful],
+    related: ["on-page-seo", "internal-linking", "10-seo-best-practices"],
     body: `
-<p class="note"><strong>About this guide.</strong> An earlier article, “What is Off-page SEO?”, was published on this site on 26 February 2024. Its full text was not recoverable. This guide keeps the beginner explanation — off-page work is about references from other sites — and states the limits clearly.</p>
-<h2>Definition</h2>
-<p>Off-page SEO is the work connected to your site that happens on other sites. A link is the clearest example. A mention of your brand without a link, a citation in a report, and a profile that sends the right audience can matter too. You can influence this work. You cannot honestly control it the way you control a title tag.</p>
-<h2>What a useful link is</h2>
-<p>A useful link exists because the other page’s reader might need yours. The source is on a related topic. The link is a normal part of the sentence, not a block of paid keywords in a footer. You could explain the link to the other editor without embarrassment.</p>
-<ul>
-<li>A tutorial cites your original checklist.</li>
-<li>A local directory lists a real business, with a consistent name and address.</li>
-<li>A journalist links to a page that documented a method.</li>
-</ul>
-<h2>What creates risk</h2>
-<p>Google’s spam policies describe link schemes: buying or selling links that pass ranking credit, excessive exchanges, automated links, and private networks built to manipulate rankings. This site will not provide a method for doing those things.</p>
-<div class="note"><strong>Important.</strong> “More links” is not a strategy. A handful of references from pages that make sense will teach you more than a spreadsheet of domains you do not recognize.</div>
-<h2>Work that belongs before outreach</h2>
-<ol>
-<li>Make the page specific enough to cite. A definition copied from ten other blogs is not that page.</li>
-<li>Show who wrote it and when it was updated.</li>
-<li>Use internal links so the citeable page is not an orphan.</li>
-<li>Then tell relevant people it exists, once, like a person.</li>
-</ol>
-<h2>How this fits the rest of SEO</h2>
-<p>Off-page work does not repair a site that cannot be crawled, and it does not turn a thin page into an authority. Treat it as the public life of a page that already deserves a reference.</p>`
+<p>Off-page SEO is the reputation your site earns on other sites. A link is the clearest case. A mention without a link, a citation in a report, and a profile that sends the right person can matter too. You can invite that attention. You cannot control it the way you control a title on your own URL.</p>
+<p class="note"><strong>About this guide.</strong> An earlier article, “What is Off-page SEO?”, was published on this site on 26 February 2024. Its full text was not recoverable. This version keeps the beginner meaning and adds the decision the short page left out: which references are worth having, and which patterns Google’s spam policies describe.</p>
+<h2>What does a useful reference look like?</h2>
+<p>The other page’s reader might need yours. The source is on a related subject. The link is part of a sentence, not a paid keyword block in a footer. You could explain it to that editor without embarrassment. Examples that pass that test: a tutorial citing a checklist you actually maintain, a directory listing a real business with a consistent name and address, a journalist linking to a page that documented a method.</p>
+<p>A page that is only a definition copied from other blogs is a weak thing to ask anyone to cite. Make it specific first. <a href="/articles/on-page-seo.html">On-page SEO</a> is that work. <a href="/articles/internal-linking.html">Internal links</a> then make the citeable URL reachable from the rest of your site, so it is not an orphan waiting for a stranger.</p>
+<h2>Which references are worth chasing?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Reference</th><th>Worth it when</th><th>Skip it when</th></tr></thead>
+<tbody>
+<tr><td>A link from a relevant article</td><td>Their reader has a reason to open your page</td><td>The page exists to host links</td></tr>
+<tr><td>A mention of your name</td><td>The context is accurate</td><td>You would have to invent the quote</td></tr>
+<tr><td>A local listing</td><td>You serve that place and the details match</td><td>The listing is for a city you do not serve</td></tr>
+<tr><td>A link you paid to “pass SEO value”</td><td>Never, as a tactic</td><td>Always. That is the scheme case below</td></tr>
+</tbody>
+</table></div>
+<h2>What creates risk instead of reputation?</h2>
+<p>Google’s spam policies describe link schemes: buying or selling links that pass ranking credit, excessive exchanges, automated links, and private networks built to manipulate rankings. This site does not teach those methods. “More links” is not a strategy. A few references you can explain will teach you more than a spreadsheet of domains you do not recognize.</p>
+<div class="note"><strong>Before you write to anyone.</strong> Show who wrote the page and when it was updated. Then tell the relevant person it exists, once, the way you would tell a colleague. A template that hides the pitch is still a pitch.</div>
+<h2>Where does off-page work sit in the order?</h2>
+<p>It does not repair a URL that cannot be crawled, and it does not turn a thin page into a source. Do the page, then the links inside your own site, then the public life of that page. The <a href="/seo/off-page-seo/">off-page hub</a> is the cluster around that sequence. The <a href="/seo/link-building/">link building</a> hub stays on the same side of the spam policies.</p>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Do I need backlinks to rank?</summary><p>Some queries are competitive enough that unknown pages struggle. That is not the same as a quota. A useful page with no scheme behind it is the starting point. Buying links to skip that step is the risk this guide refuses.</p></details>
+<details><summary>Does a link without special attributes still help?</summary><p>Treat any link you asked for as a reference a reader can follow. Do not build a plan around attributes that try to pass or block ranking credit. If the link only makes sense as a ranking transfer, it is the wrong link.</p></details>
+<details><summary>Should a new site do outreach in month one?</summary><p>Only after there is a page worth opening. A homepage and a thin post are not that page. Publish the specific guide first.</p></details>
+</div>`
   },
   {
     slug: "10-seo-best-practices",
@@ -161,35 +175,41 @@ export const articles = [
     hub: "/seo/fundamentals/",
     tags: ["fundamentals", "audits", "seo"],
     published: "2026-12-12",
-    updated: "2026-12-12",
-    excerpt: "Practices that still apply after a tool or a tactic falls out of fashion.",
-    summary: "These ten practices are the ones worth keeping when a checklist gets noisy. They favor clear pages, clean indexation, and reports you can act on.",
+    updated: "2026-12-14",
+    index: true,
+    excerpt: "Ten habits that still apply after a tactic falls out of fashion, each with a place to go deeper.",
+    summary: "These ten practices are the ones worth keeping when a checklist gets noisy. Each one points at the guide that does the actual work.",
     figure: "Ten habits, from intent to measurement.",
-    sources: [starter, helpful, searchConsole],
-    related: ["what-is-seo", "technical-seo-checklist", "on-page-seo"],
+    sources: [starter, helpful, searchConsole, spam],
+    related: ["on-page-seo", "technical-seo-checklist", "google-search-console", "title-tags"],
     body: `
-<p>The short version of this article used to live on the site as a single paragraph. This is the full list, written as practices rather than ranking promises.</p>
-<h2>1. Match one intent per URL</h2>
-<p>Decide what the page is for before you write. A definition, a tutorial, and a sales page can live on the same website. They should not be forced into one vague URL.</p>
-<h2>2. Write titles for humans</h2>
-<p>The title should tell a searcher what they will get. If you need five synonyms to feel covered, the page is unfocused.</p>
-<h2>3. Use a visible heading structure</h2>
-<p>One H1. H2s for sections. H3s for steps inside a section. Headings are a map, not a keyword slot.</p>
-<h2>4. Keep important pages crawlable</h2>
-<p>HTTPS, a real status code, a canonical you intend, and internal links from pages people already visit. Check robots.txt after every redesign.</p>
-<h2>5. Link your own pages on purpose</h2>
-<p>Point readers to the next explanation. Orphan pages are easy to forget and hard for crawlers to value.</p>
-<h2>6. Earn references instead of manufacturing them</h2>
-<p>Publish something citeable. Skip paid link schemes. Google’s spam policies are public, and they are clearer than most outreach templates.</p>
-<h2>7. Make the page tolerable on a phone</h2>
-<p>Readable type, tap targets that are not crowded, and images that do not shove the text below a huge banner.</p>
-<h2>8. Update facts, not just the date</h2>
-<p>Change the updated date when the substance changes. A fresh date on a stale price is worse than an old page that admits its age.</p>
-<h2>9. Add structured data only when it describes the page</h2>
-<p>Markup should match visible content. Do not mark a blog post as a product or a course to chase a rich result the page is not.</p>
-<h2>10. Measure queries and pages</h2>
-<p>Use Search Console for queries and coverage. Use analytics for what people did next. Annotate the week you published or redirected something, so you do not invent a cause later.</p>
-<div class="tip"><strong>Tip.</strong> If a practice needs a tool you do not understand yet, do the version with a spreadsheet and Search Console first.</div>`
+<p>These ten practices are the durable ones: one job per URL, a title a person can trust, pages a crawler can fetch, and a report that shows queries rather than a score. They are not a promise of rankings. The short version of this article used to be a single paragraph. This is the list with a decision on each line.</p>
+<h2>Which ten are worth keeping?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Practice</th><th>Do</th><th>Skip</th></tr></thead>
+<tbody>
+<tr><td>One intent per URL</td><td>A definition, a tutorial, or a sales page — separately</td><td>One vague URL that tries to be all three</td></tr>
+<tr><td>Titles for humans</td><td>Say what the page is</td><td>Five synonyms in the title</td></tr>
+<tr><td>A real heading map</td><td>One H1, then H2s for sections</td><td>Headings used as a keyword slot</td></tr>
+<tr><td>Crawlable URLs</td><td>HTTPS, a true status code, a canonical you mean</td><td>A redesign that ships <code>Disallow: /</code></td></tr>
+<tr><td>Internal links</td><td>The next explanation, in the sentence</td><td>Orphan pages</td></tr>
+<tr><td>References you can explain</td><td>A page someone would cite</td><td>Paid links and link networks</td></tr>
+<tr><td>A tolerable phone page</td><td>Type you can read, images that are not a wall</td><td>A banner that hides the answer</td></tr>
+<tr><td>Updates that change a fact</td><td>Edit the claim, then the date</td><td>A new date on the same paragraph</td></tr>
+<tr><td>Honest structured data</td><td>Markup that matches the visible page</td><td>A blog post marked up as a product</td></tr>
+<tr><td>Queries and pages</td><td>Search Console, plus a note when you changed something</td><td>A dashboard with no decision</td></tr>
+</tbody>
+</table></div>
+<h2>Where do you go after the list?</h2>
+<p><a href="/articles/on-page-seo.html">On-page SEO</a> is practices 1, 2, and 3 in full. <a href="/articles/title-tags.html">Title tags</a> is the title line on its own, including the fact that Google rewrites titles that do not describe the page. <a href="/articles/technical-seo-checklist.html">The technical checklist</a> is practice 4, and it links on to robots.txt, sitemaps, canonicals, and redirects so this page does not pretend to be all of them.</p>
+<p><a href="/articles/internal-linking.html">Internal linking</a> is practice 5. Practice 6 stops at Google’s spam policies: publish something citeable, and do not manufacture links. Practice 8 is <a href="/articles/update-old-content.html">when to update an old page</a>. Practice 10 is <a href="/articles/google-search-console.html">Search Console</a> for queries and coverage, and an analytics tool for what people did after the click. Annotate the week you published or redirected something, so you do not invent a cause later.</p>
+<div class="tip"><strong>If a practice needs a tool you do not understand yet,</strong> do the version with a spreadsheet and Search Console first. A crawler can wait until you cannot click every URL yourself.</div>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Are these ranking factors?</summary><p>They are conditions and habits. Google does not publish a numbered list you can complete for a position. A page that ignores them is harder to crawl or harder to trust. That is the claim.</p></details>
+<details><summary>Should I do all ten before I publish?</summary><p>Do 1, 2, 4, and 5 on the URL you are about to ship. Add the rest as the site grows. Waiting for structured data and a phone audit on a first article is how the first article never ships.</p></details>
+<details><summary>What if a blog tells me the opposite?</summary><p>Check the date and the source. If the advice only works as a trick, and it conflicts with Search Central, keep the practice on this page.</p></details>
+</div>`
   },
   {
     slug: "technical-seo-checklist",
@@ -199,38 +219,39 @@ export const articles = [
     hub: "/seo/technical-seo/",
     tags: ["technical-seo", "audits", "seo"],
     published: "2026-12-12",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     featured: 6,
     excerpt: "Fix access and indexation before you rewrite another title.",
-    summary: "Technical SEO is the set of conditions that let a crawler reach the right URL and let you see what happened. This checklist is the order to use on a normal content site.",
+    summary: "Technical SEO is the set of conditions that let a crawler reach the right URL. This checklist is the order, and it points at the guide for each decision.",
     figure: "The canonical URL should be the one you meant to publish.",
-    sources: [starter, searchConsole],
-    related: ["what-is-seo", "10-seo-best-practices", "wordpress-setup"],
+    sources: [starter, searchConsole, { title: "Robots.txt introduction — Google Search Central", url: "https://developers.google.com/search/docs/crawling-indexing/robots/intro" }, { title: "Sitemaps overview — Google Search Central", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" }],
+    related: ["robots-txt", "xml-sitemaps", "canonicals-and-duplicates", "redirects"],
     body: `
-<h2>Before the content edit</h2>
-<p>A new headline cannot help a URL that redirects in a circle or ships with noindex left on from a staging site. Do this pass first. The printable version is the <a href="/resources/technical-seo-checklist/">technical SEO checklist</a>.</p>
-<h2>Host and protocol</h2>
-<ul>
-<li>One hostname is canonical. HTTP and the other hostname 301 to it.</li>
-<li>The certificate is valid.</li>
-<li>The homepage returns 200, not a soft error inside a 200 page.</li>
-</ul>
-<h2>Robots and sitemaps</h2>
-<p>Read robots.txt as a set of instructions, not as a ranking file. Disallow rules should match a reason you can say aloud. The XML sitemap should list canonical, indexable URLs. It is a hint, not a command to index everything.</p>
-<h2>Canonicals, duplicates, and redirects</h2>
-<p>Each indexable page should canonical to itself unless it is a true duplicate. Parameter URLs, print views, and http copies need a plan. When you change a URL, use one 301 to the final page. Chains waste crawl attention and confuse analytics.</p>
-<div class="note"><strong>Note.</strong> A missing page should return 404 or 410. Serving the homepage for every unknown URL makes dead addresses look like duplicates of the front page.</div>
-<h2>Templates</h2>
-<ul>
-<li>Indexable templates have a title, a meta description, and one H1.</li>
-<li>Pagination is intentional.</li>
-<li>Images in the template have dimensions.</li>
-<li>Structured data matches the visible page.</li>
-</ul>
-<h2>What to open in Search Console</h2>
-<p>Page indexing, sitemaps, and a sample of important URLs inspected one by one. If a URL is excluded, read the reason before you add another plugin. Coverage jargon is annoying, but it is more honest than a third-party score.</p>
-<h2>Speed, at a useful depth</h2>
-<p>Start with the largest image, the extra font weights, and the scripts you do not need. Core Web Vitals are worth knowing. They are not a substitute for a page that answers the query.</p>`
+<p>A new headline cannot help a URL that redirects in a circle or ships with noindex left on from staging. Technical SEO is the pass that checks access before you edit copy. Do it in the order below. The printable list is the <a href="/resources/technical-seo-checklist/">technical SEO checklist</a>. This page is the order and the reason. The linked guides are the detail.</p>
+<h2>What do you check first?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Pass looks like</th><th>Open this if it fails</th></tr></thead>
+<tbody>
+<tr><td>Host and HTTPS</td><td>One hostname, HTTP and the other host 301 to it, a valid certificate, homepage 200</td><td><a href="/articles/redirects.html">Redirects</a></td></tr>
+<tr><td>robots.txt</td><td>Public pages are fetchable. A disallow has a reason you can say</td><td><a href="/articles/robots-txt.html">robots.txt</a></td></tr>
+<tr><td>Sitemap</td><td>Canonical, indexable 200s only</td><td><a href="/articles/xml-sitemaps.html">XML sitemaps</a></td></tr>
+<tr><td>Duplicates</td><td>Each indexable page canonicals to itself, unless it is a true copy</td><td><a href="/articles/canonicals-and-duplicates.html">Canonicals</a></td></tr>
+<tr><td>Retired URLs</td><td>One hop to the page that still answers, or a real 404</td><td><a href="/articles/redirects.html">Redirects</a></td></tr>
+<tr><td>What Google stored</td><td>You can explain an exclusion before you add a plugin</td><td><a href="/articles/google-search-console.html">Search Console</a></td></tr>
+</tbody>
+</table></div>
+<h2>What should the template already have?</h2>
+<p>Indexable templates need a title, a meta description you would accept as a snippet, and one H1. Pagination should be a choice, not an accident of the theme. Images in the template need dimensions so the layout does not jump. Structured data should describe the visible page, not a type you wish you qualified for.</p>
+<div class="note"><strong>Missing pages.</strong> Return 404 or 410. Serving the homepage for every unknown URL makes dead addresses look like copies of the front page.</div>
+<h2>How far do you go on speed?</h2>
+<p>Start with the largest image, the extra font weights, and the scripts you do not need. Core Web Vitals are worth knowing on the template people actually use. They are not a substitute for a page that answers the query, and a perfect lab score is not the goal of this checklist.</p>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Do I need a crawler for this list?</summary><p>On a small site, click the important URLs and read the page source for noindex, the canonical, and the title. Add a crawler when you can no longer do that by hand. The crawler does not decide which rows matter.</p></details>
+<details><summary>What if Search Console disagrees with the checklist?</summary><p>Believe the URL inspection for that URL. The checklist is the order of work. The report is what happened. Read the reason before you change five settings at once.</p></details>
+<details><summary>Should every item be perfect before I write?</summary><p>Blockers first: a sitewide disallow, a wrong canonical, a redirect loop. A missing meta description is not a blocker. Write the page.</p></details>
+</div>`
   },
   {
     slug: "keyword-research",
@@ -240,42 +261,49 @@ export const articles = [
     hub: "/seo/keyword-research/",
     tags: ["keyword-research", "seo"],
     published: "2026-12-12",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     excerpt: "Collect the words readers use, group them by intent, and assign one primary page.",
-    summary: "Keyword research is how you learn the language of a topic and decide which questions deserve a URL. You can start without a paid tool.",
+    summary: "Keyword research turns the language people use into a map of URLs. Volume is a clue. The decision is which questions share a page.",
     figure: "Group similar questions onto one page.",
-    sources: [starter, searchConsole, { title: "Keyword research template", url: "https://seorankguru.com/resources/keyword-research-template/" }],
-    related: ["what-is-seo", "on-page-seo", "start-a-blog"],
+    sources: [starter, searchConsole, { title: "Keyword research template", url: "/resources/keyword-research-template/" }],
+    related: ["google-search-console", "on-page-seo", "title-tags", "update-old-content"],
     body: `
-<h2>What you are collecting</h2>
-<p>A keyword is not a prize. It is evidence of words people use. Research turns that evidence into a map: this page owns this question, that page owns the comparison, and these three phrases are the same intent so they share a URL.</p>
-<h2>Intent comes before volume</h2>
+<p>A keyword is evidence of words people use, not a prize. Research turns that evidence into a map: this URL owns this question, that URL owns the comparison, and these three phrases are the same intent so they share a page. You can start without a paid tool. You should not start by sorting a spreadsheet on the biggest number.</p>
+<h2>Which intent gets the URL?</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Intent</th><th>The person is trying to</th><th>A fitting page</th></tr></thead>
+<thead><tr><th>Intent</th><th>The person is trying to</th><th>A fitting page</th><th>A bad split</th></tr></thead>
 <tbody>
-<tr><td>Know</td><td>Understand a term or a process</td><td>Explainer or tutorial</td></tr>
-<tr><td>Compare</td><td>Choose between approaches or products</td><td>Comparison with criteria</td></tr>
-<tr><td>Do</td><td>Complete a task or buy</td><td>Steps, or a product page you actually sell</td></tr>
-<tr><td>Visit</td><td>Find a place or a brand</td><td>Local or brand page</td></tr>
+<tr><td>Know</td><td>Understand a term or a process</td><td>Explainer or tutorial</td><td>A second URL that defines the same term with a synonym</td></tr>
+<tr><td>Compare</td><td>Choose between approaches</td><td>A comparison with criteria you will stand behind</td><td>A list of brand names and star ratings you did not test</td></tr>
+<tr><td>Do</td><td>Complete a task or buy</td><td>Steps, or a product page you sell</td><td>A fake checkout for a product you do not offer</td></tr>
+<tr><td>Visit</td><td>Find a place or a brand</td><td>A local or brand page that is true</td><td>A city page for a city you do not serve</td></tr>
 </tbody>
 </table></div>
-<p>A high number beside a query does not mean you should write the page. If you cannot add anything a careful reader cannot already get, leave it.</p>
-<h2>Sources that do not require a suite</h2>
+<p>A high number beside a query does not mean you should write the page. If you cannot add a decision, a limit, or an example a careful reader cannot already get, leave it.</p>
+<h2>Where do the phrases come from?</h2>
 <ul>
-<li>Questions readers email you.</li>
-<li>Search Console queries on pages you already have.</li>
-<li>Autocomplete and the related questions on a results page. Use them as language, then check the results yourself.</li>
+<li>Questions readers already send you.</li>
+<li>Queries in <a href="/articles/google-search-console.html">Search Console</a> on pages you already have. Those are words real visits used.</li>
+<li>Autocomplete and the related questions on a results page. Use them as language, then open the results and see what format already answers them.</li>
 <li>Your own site search, if you have it.</li>
 </ul>
-<p>Paid tools estimate volume and show other sites’ pages. Those estimates differ by vendor. Record the source of each number so you do not treat it as a census later.</p>
-<h2>Group, then name the URL</h2>
+<p>Paid tools estimate volume and show other sites’ pages. Vendors disagree. Record which tool a number came from so you do not treat it as a census. Keyword Planner is built for ads. Treat its ranges as a clue.</p>
+<h2>How do you group before you name the URL?</h2>
+<p>Put the phrases in the <a href="/resources/keyword-research-template/">keyword research template</a>. Cluster rows that one page would answer. A worked grouping, without invented volumes: “what is a title tag,” “title tag vs H1,” and “why did Google change my title” can live on one page, because one reader is trying to write the blue link. “How to redirect an old URL” is a different job and a different page. “XML sitemap template” is a third. If you already have the title page, add the missing section. Do not publish a near-duplicate. That choice is <a href="/articles/update-old-content.html">updating the old page</a>.</p>
 <ol>
-<li>Dump phrases into the <a href="/resources/keyword-research-template/">keyword research template</a>.</li>
-<li>Cluster rows that would be answered by the same page.</li>
-<li>Pick a primary phrase that matches the title. Keep the others as sections, not as extra pages.</li>
-<li>If a page already exists, improve it instead of creating a near-duplicate.</li>
+<li>Cluster by the job, not by a shared word.</li>
+<li>Pick a primary phrase that can be the <a href="/articles/title-tags.html">title</a>. Keep the others as sections.</li>
+<li>If a page exists, improve it.</li>
+<li>Link the cluster. A spreadsheet without <a href="/articles/internal-linking.html">internal links</a> is not a site.</li>
 </ol>
-<div class="tip"><strong>Tip.</strong> The internal link is part of the research. A cluster without links is a spreadsheet, not a site.</div>`
+<p><a href="/articles/on-page-seo.html">On-page SEO</a> starts after this map exists. Research that never becomes a title and a first paragraph is a hobby.</p>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>How many keywords should one page target?</summary><p>One job. Several phrases can share that job. If answering the second phrase requires a different format, it is a second page.</p></details>
+<details><summary>Should I trust a difficulty score?</summary><p>Use it only as a vendor’s model. It is not a measurement of your chances. Your own queries in Search Console are closer to evidence than a score on a topic you have never published.</p></details>
+<details><summary>What if the volume is zero?</summary><p>A question your customers ask can still deserve a page. Volume estimates miss new wording and small niches. Zero is a reason to look twice, not an automatic no.</p></details>
+</div>`
   },
   {
     slug: "seo-vs-aeo-geo",
@@ -285,38 +313,44 @@ export const articles = [
     hub: "/ai-search/geo/",
     tags: ["aeo", "geo", "optimization", "ai", "ai-search"],
     published: "2025-12-03",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     featured: 2,
     excerpt: "How the three labels differ, where they overlap, and what Google’s documentation says.",
-    summary: "SEO is the discipline. AEO and GEO are names people use for writing and packaging pages so answer systems can use them. They are not a promise of placement.",
+    summary: "SEO is the discipline. AEO and GEO are names for writing pages so answer systems can use them. They are not a promise of placement.",
     figure: "Three labels, one requirement: a page worth retrieving.",
     sources: [aiGuide, attribution, geoPaper, starter],
-    related: ["what-is-aeo", "what-is-geo", "optimize-for-ai-search"],
+    related: ["what-is-seo", "what-is-aeo", "what-is-geo", "optimize-for-ai-search"],
     body: `
-<p class="note"><strong>About this guide.</strong> An earlier article compared SEO, AEO, and GEO on 3 December 2025. The indexed URL now redirects to this page. The short version on the static site said to use all three together. This update keeps that idea and adds Google’s later documentation, which treats the work as SEO.</p>
-<h2>Three definitions</h2>
+<p>SEO, AEO, and GEO are three names for overlapping work. SEO is the discipline: a page that can be crawled, stored, and matched to a query. AEO is a writing habit: the answer is stated where a person can repeat it. GEO is a research and industry label for being included, accurately, when a generative system writes an answer from sources. None of them is a guarantee of a ranking or a citation.</p>
+<p class="note"><strong>About this guide.</strong> An earlier article compared the three terms on 3 December 2025. That URL now redirects here. The short version said to use them together. This update keeps that idea and follows Google’s later documentation, which treats the Search work as SEO.</p>
+<h2>How do the three labels differ?</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Term</th><th>What people usually mean</th><th>What it is not</th></tr></thead>
+<thead><tr><th>Term</th><th>What people usually mean</th><th>What it is not</th><th>On this site</th></tr></thead>
 <tbody>
-<tr><td>SEO</td><td>Making pages crawlable, indexable, and relevant in search</td><td>A guaranteed rank</td></tr>
-<tr><td>AEO</td><td>Answer engine optimization: stating a direct, accurate answer that a snippet or an answer product could use</td><td>A Google product name</td></tr>
-<tr><td>GEO</td><td>Generative engine optimization: a research and industry term for visibility inside generated answers</td><td>A separate Google ranking system</td></tr>
+<tr><td>SEO</td><td>Crawlable, indexable pages that match a query</td><td>A guaranteed rank</td><td><a href="/articles/what-is-seo.html">What SEO is</a></td></tr>
+<tr><td>AEO</td><td>A direct, accurate answer a snippet or an answer product could use</td><td>A Google product name, or a setting in Search Console</td><td><a href="/articles/what-is-aeo.html">What AEO is</a></td></tr>
+<tr><td>GEO</td><td>A 2023 research term, later a marketing label, for visibility in generated answers</td><td>A separate Google ranking system</td><td><a href="/articles/what-is-geo.html">What GEO is</a></td></tr>
 </tbody>
 </table></div>
-<h2>What Google says</h2>
-<p>Google’s guide to generative AI features on Search says those features are rooted in core ranking and quality systems. Pages are retrieved from the index, and links in the response are supposed to support the statements. In that same guide, Google says AEO and GEO are terms you may see, and that from Search’s perspective optimizing for generative AI search is still SEO.</p>
-<p>That does not make the labels useless. Readers search for them. It does mean you should be skeptical of a service that sells GEO as if it bypasses ordinary quality, indexation, or helpfulness.</p>
-<h2>Where the paper fits</h2>
-<p>A 2023 paper, “GEO: Generative Engine Optimization,” used the term for methods of improving visibility in generative engines and proposed a benchmark. It is a research source for the phrase. It is not Google’s documentation, and its tactics are not a checklist this site endorses without a current primary source.</p>
-<h2>How to use the ideas together</h2>
+<h2>What does Google say?</h2>
+<p>Google’s guide to generative AI features on Search says those features are rooted in core ranking and quality systems. Pages are retrieved from the index, and links in the response are supposed to support the statements. In that guide, Google says AEO and GEO are terms you may see, and that from Search’s point of view optimizing for generative AI search is still SEO.</p>
+<p>The labels stay useful because readers search for them. They are not a bypass around indexation or helpfulness. A service that sells GEO as if it were a second ranking product is selling a setting the documentation does not offer.</p>
+<h2>Where does the paper fit?</h2>
+<p>A 2023 paper, “GEO: Generative Engine Optimization,” used the term for visibility in generative engines and proposed a benchmark. It is a source for the phrase. It is not Google’s documentation, and this site does not turn its methods into a checklist without a current primary source.</p>
+<h2>How do you use them together?</h2>
 <ol>
-<li>Do the SEO: one clear URL, internal links, indexation, a specific purpose.</li>
-<li>Do the AEO writing: define the term in the opening, use question-shaped headings where they help, and keep the answer accurate.</li>
-<li>Do the GEO hygiene people actually control: name entities clearly, cite sources, show the author, and update facts.</li>
+<li>Do the SEO: one URL, internal links, indexation, a specific purpose.</li>
+<li>Do the AEO writing: define the term in the opening, use a question heading when it helps, and keep the answer accurate.</li>
+<li>Do the part of GEO you control: name the thing clearly, cite sources, show the author, and correct facts. The practical pass is <a href="/articles/optimize-for-ai-search.html">how to optimize for AI search</a>.</li>
 </ol>
-<div class="note"><strong>Do not promise this.</strong> No formatting pattern guarantees an AI Overview, a ChatGPT citation, or a featured snippet.</div>
-<h2>A sensible test</h2>
-<p>If the advice still helps a person who never sees an AI answer — because the page is clearer and better sourced — keep it. If it only makes sense as a trick for a model, drop it.</p>`
+<div class="note"><strong>A test.</strong> If the advice still helps a person who never sees an AI answer, because the page is clearer and better sourced, keep it. If it only makes sense as a trick for a model, drop it. No format guarantees an AI Overview, a ChatGPT citation, or a featured snippet.</div>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Should I pick one and ignore the others?</summary><p>Do SEO first. AEO is how you write the page. GEO is the name for the same page being usable as a source. Skipping SEO and buying a GEO package leaves you with a label and a URL that may not be indexed.</p></details>
+<details><summary>Is AEO the same as featured snippets?</summary><p>Snippets are one place a direct answer can be used. AEO is the writing habit, not that box. You can write the answer and never be quoted.</p></details>
+<details><summary>Did Google replace SEO with GEO?</summary><p>No. The published guide says the work of optimizing for those Search features is still SEO.</p></details>
+</div>`
   },
   {
     slug: "what-is-aeo",
@@ -326,33 +360,41 @@ export const articles = [
     hub: "/ai-search/aeo/",
     tags: ["aeo", "ai", "ai-search"],
     published: "2026-12-12",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     excerpt: "Answer engine optimization is a writing practice. Google still frames the visibility problem as SEO.",
-    summary: "AEO is the habit of answering a question clearly enough that a search feature or an answer product can understand the page. Clarity is the goal. A citation is not owed to you.",
+    summary: "AEO is the habit of answering a question clearly enough that a person, a snippet, or an answer product can use the page. A citation is not owed to you.",
     figure: "Put the definition where a reader can find it immediately.",
-    sources: [aiGuide, helpful],
-    related: ["seo-vs-aeo-geo", "what-is-geo", "on-page-seo"],
+    sources: [aiGuide, helpful, starter],
+    related: ["seo-vs-aeo-geo", "what-is-geo", "on-page-seo", "optimize-for-ai-search"],
     body: `
-<h2>Definition</h2>
-<p>Answer engine optimization, or AEO, is an industry name for structuring content so an “answer engine” can extract a response. The engines people mean include featured snippets, voice-style results, and chat or overview products that quote the web.</p>
-<p>There is no AEO setting in Google Search Console. Google’s generative-AI guide says this kind of work, from Search’s point of view, is still SEO.</p>
-<h2>What the writing looks like</h2>
-<ul>
-<li>The question is obvious in the title or an H2.</li>
-<li>The next sentences answer it, in words a non-specialist can repeat correctly.</li>
-<li>The rest of the section adds limits, steps, or an example.</li>
-<li>Facts that could go stale have a source and a date nearby.</li>
-</ul>
-<div class="tip"><strong>Example.</strong> This page opens with a definition of AEO, then says what AEO is not. A reader, or a system summarizing the page, does not have to guess which sentence is the claim.</div>
-<h2>What AEO does not do</h2>
-<p>It does not let you stuff a page with questions you do not answer. It does not justify hidden text. It does not replace technical access to the URL. A beautiful answer on a noindex page is invisible to Google Search.</p>
-<h2>A small editing pass</h2>
+<p>Answer engine optimization, or AEO, means writing a page so the question has a direct, accurate answer near the top, with the limit and the detail underneath. People use the phrase for featured snippets, voice-style results, and chat or overview products that quote the web. There is no AEO setting in Search Console. Google’s generative-AI guide says this work, from Search’s point of view, is still SEO.</p>
+<h2>What does the writing look like?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Do</th><th>Why</th><th>Do not</th></tr></thead>
+<tbody>
+<tr><td>Put the question in the title or an H2</td><td>The reader, and a summarizer, can see the job</td><td>Hide the question in a story</td></tr>
+<tr><td>Answer in the next sentences</td><td>Someone can repeat the claim correctly</td><td>Spend the opening on why the topic matters</td></tr>
+<tr><td>Add the condition</td><td>The answer has a boundary</td><td>State a rule with no “when this does not apply”</td></tr>
+<tr><td>Cite a fact that can go stale</td><td>The date and the source sit near the claim</td><td>Leave a platform claim unsourced</td></tr>
+</tbody>
+</table></div>
+<p>This page opens with a definition of AEO, then says what AEO is not. That order is the habit. <a href="/articles/on-page-seo.html">On-page SEO</a> is the same habit applied to one URL: intent, title, headings, and links. <a href="/articles/seo-vs-aeo-geo.html">SEO vs AEO vs GEO</a> is how the labels sit next to each other.</p>
+<h2>What does AEO not do?</h2>
+<p>It does not let you stuff a page with questions you do not answer. It does not justify hidden text. It does not replace access to the URL. A clear answer on a noindex page is invisible to Google Search. It also does not force a citation. You can do the writing and never be quoted. The next pass, if the page is already clear, is <a href="/articles/optimize-for-ai-search.html">making it a safe source</a>, which is still not a request form.</p>
+<h2>What is the editing pass?</h2>
 <ol>
-<li>Underline the sentence that is the answer. If you cannot find it, write it.</li>
+<li>Find the sentence that is the answer. If you cannot, write it and move it up.</li>
 <li>Delete the introduction that only delays that sentence.</li>
-<li>Add the condition: who the answer is for, and when it does not apply.</li>
+<li>Add who the answer is for, and when it does not apply.</li>
 <li>Link the deeper guide instead of repeating it badly.</li>
-</ol>`
+</ol>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Is AEO different from SEO?</summary><p>As a job inside a company, people split them. As a system, Google’s guide treats optimization for its generative Search features as SEO. Use AEO as the name of the writing. Do not use it as a second ranking product.</p></details>
+<details><summary>Should every heading be a question?</summary><p>Only when the section answers that question. A heading that asks something the paragraph never answers is worse than a plain label.</p></details>
+<details><summary>Will a FAQ block get me cited?</summary><p>A FAQ helps when the questions are real. It is not a citation machine. Unanswered questions and hidden text are the failure mode.</p></details>
+</div>`
   },
   {
     slug: "what-is-geo",
@@ -362,28 +404,43 @@ export const articles = [
     hub: "/ai-search/geo/",
     tags: ["geo", "ai", "ai-search"],
     published: "2026-12-12",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     excerpt: "The term is real. A guaranteed citation in an AI answer is not.",
-    summary: "GEO is shorthand for trying to be included, accurately, when a generative system answers with the help of web sources. On Google Search, that still depends on ordinary retrieval and quality systems.",
+    summary: "GEO is a label for being included, accurately, when a generative system answers with the help of web sources. On Google Search, that still depends on ordinary retrieval.",
     figure: "GEO is a label for visibility in generated answers, not a magic tag.",
-    sources: [geoPaper, aiGuide, attribution],
-    related: ["seo-vs-aeo-geo", "what-is-aeo", "optimize-for-ai-search"],
+    sources: [geoPaper, aiGuide, attribution, spam],
+    related: ["seo-vs-aeo-geo", "what-is-aeo", "optimize-for-ai-search", "what-is-seo"],
     body: `
-<h2>Definition</h2>
-<p>GEO stands for generative engine optimization. In a 2023 paper by Aggarwal and co-authors, also titled “GEO: Generative Engine Optimization,” the phrase names a way of thinking about visibility when a generative system synthesizes an answer from sources. Marketers later stretched the acronym to cover almost any AI-search tactic.</p>
-<h2>The part that is easy to oversell</h2>
-<p>A generated answer may cite a page, mention a brand, or do neither. Selection differs by product. Google has described AI Overviews as grounded in Search results and has said that optimizing for those features is still SEO. A GEO package that claims a quota of citations is selling something the systems do not offer as a setting.</p>
-<div class="note"><strong>How to read a GEO pitch.</strong> Ask which product it affects, which public documentation supports the method, and what happens if the page is not indexed. If the answer is a list of secret triggers, walk away.</div>
-<h2>Work that still belongs under the label</h2>
+<p>GEO means generative engine optimization. In a 2023 paper by Aggarwal and co-authors, the phrase names visibility when a generative system writes an answer from sources. Marketers later stretched it to cover almost any AI-search tactic. On Google Search, the published guide says those features are grounded in core ranking systems, and that optimizing for them is still SEO. A citation is not a setting you can buy.</p>
+<h2>What is easy to oversell?</h2>
+<p>A generated answer may cite a page, mention a brand, or do neither. The product decides. A package that promises a quota of citations is selling a control the systems do not publish. Read a pitch with three questions: which product it affects, which public document supports the method, and what happens if the page is not indexed. A list of secret triggers is a reason to walk away.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Claim</th><th>Keep it if</th><th>Drop it if</th></tr></thead>
+<tbody>
+<tr><td>“We will get you cited”</td><td>They show a method you can check, and they do not promise a count</td><td>The offer is a quota</td></tr>
+<tr><td>“GEO replaces SEO”</td><td>Never, on Google’s own wording</td><td>The page still has to be indexed</td></tr>
+<tr><td>“Add this file and models will obey”</td><td>You have a real policy for your own site</td><td>It is sold as a ranking tactic</td></tr>
+<tr><td>“Mark the page up and an answer engine must quote it”</td><td>The markup matches visible content</td><td>The type is a costume for a citation</td></tr>
+</tbody>
+</table></div>
+<h2>What work still belongs under the label?</h2>
 <ul>
-<li>Pages that are allowed to be indexed and eligible for a snippet.</li>
-<li>Specific claims, not a remix of the current top ten results.</li>
-<li>Named authors, dates, and sources a reader can open.</li>
-<li>Entities described in plain language: the product, the concept, the place, the person.</li>
-<li>Corrections when a fact changes, so a citation does not preserve an error.</li>
+<li>Pages that are allowed to be indexed. <a href="/articles/what-is-seo.html">SEO</a> is that gate.</li>
+<li>A specific claim, not a remix of the current top results. <a href="/articles/what-is-aeo.html">AEO</a> is how the claim is written.</li>
+<li>A named author, a date, and a source a reader can open.</li>
+<li>The product, concept, place, or person named in plain language, the same way each time.</li>
+<li>A correction when a fact changes, so an old citation does not preserve the error. That habit is <a href="/articles/update-old-content.html">updating the page</a>.</li>
 </ul>
-<h2>What this site will not teach</h2>
-<p>This library does not teach cloaking, hidden prompts, or scaled pages built only to bait an answer engine. Those patterns collide with the same spam ideas Google already publishes: manipulation, and content created primarily to game visibility.</p>`
+<p>The practical order is <a href="/articles/optimize-for-ai-search.html">optimize for AI search</a>. The comparison of the three names is <a href="/articles/seo-vs-aeo-geo.html">SEO vs AEO vs GEO</a>.</p>
+<h2>What will this site not teach?</h2>
+<p>Cloaking, hidden prompts, and scaled pages built only to bait an answer engine. Those patterns meet the spam policies Google already publishes: manipulation, and content made primarily to game visibility.</p>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Is GEO a Google product?</summary><p>No. It is a research term and a marketing label. Google’s guide mentions the term and then says the Search work is SEO.</p></details>
+<details><summary>Does the 2023 paper tell me what to do on my site?</summary><p>It explains the phrase and a benchmark. It is not a manual, and it is not Search Central. Use it to understand the word. Use Google’s docs and your own pages for the work.</p></details>
+<details><summary>Can a page be “GEO optimized” and still fail?</summary><p>Yes. If it is blocked, duplicated, or only a paraphrase, a generative product that retrieves from search has little reason to use it. The label does not repair that.</p></details>
+</div>`
   },
   {
     slug: "optimize-for-ai-search",
@@ -393,36 +450,44 @@ export const articles = [
     hub: "/ai-search/optimization/",
     tags: ["optimization", "ai-content", "ai", "ai-search"],
     published: "2026-12-12",
-    updated: "2026-12-12",
+    updated: "2026-12-14",
+    index: true,
     featured: 3,
     excerpt: "Indexation, original detail, citations, and updates — without a promise that a model will quote you.",
     summary: "Optimizing for AI search means making a page a safe, specific source for systems that retrieve web pages and then write. It is an editorial standard, not a ranking hack.",
     figure: "A retrieved page should be accurate enough to cite.",
     sources: [aiGuide, attribution, helpful, aiContent],
-    related: ["seo-vs-aeo-geo", "what-is-geo", "ai-tools-for-marketers"],
+    related: ["what-is-aeo", "what-is-geo", "google-search-console", "update-old-content"],
     body: `
-<h2>Assume retrieval, not magic</h2>
-<p>When a product answers from the web, it has to find pages. On Google, the published description is retrieval from Search, then a written answer with links. Your control sits mostly in being indexed, being relevant, and being accurate enough that a link would not embarrass the reader who clicks.</p>
-<h2>A page that can be used</h2>
-<ol>
-<li><strong>Reachable.</strong> 200 status, canonical host, not blocked, not accidentally noindex.</li>
-<li><strong>Specific.</strong> One question, a direct answer, then the nuance.</li>
-<li><strong>Original.</strong> An example, a limitation, or a decision rule that is not a paraphrase of the same ten articles.</li>
-<li><strong>Attributed.</strong> Author, date, and sources for claims about how a platform works.</li>
-<li><strong>Maintained.</strong> Time-sensitive steps get a real update.</li>
-</ol>
-<h2>Writing habits that help summarizers and humans</h2>
+<p>Optimizing a page for AI search means making it retrievable, specific, sourced, and maintained, so a system that answers from the web could use it without embarrassing the person who clicks. On Google, the published description is retrieval from Search, then a written answer with links. You do not get a switch that forces the quote. You do get the page.</p>
+<h2>What can you actually change?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Requirement</th><th>A pass</th><th>A fail</th></tr></thead>
+<tbody>
+<tr><td>Reachable</td><td>200, the canonical host, not blocked, not an accidental noindex</td><td>A staging disallow, or a URL only you know</td></tr>
+<tr><td>Specific</td><td>One question, the answer, then the limit</td><td>A tour of the topic with no claim</td></tr>
+<tr><td>Original</td><td>A decision, a constraint, or an example from your own work</td><td>A paraphrase of the same ten articles</td></tr>
+<tr><td>Attributed</td><td>Author, date, and a source for a platform claim</td><td>“Studies show” with nothing to open</td></tr>
+<tr><td>Maintained</td><td>The step changes when the product changes</td><td>A new date on the old steps</td></tr>
+</tbody>
+</table></div>
+<p>Reachable is ordinary SEO. Check it in <a href="/articles/google-search-console.html">Search Console</a> before you rewrite the prose. Specific is <a href="/articles/what-is-aeo.html">AEO</a>. The label people sell around the whole table is <a href="/articles/what-is-geo.html">GEO</a>. The comparison is <a href="/articles/seo-vs-aeo-geo.html">SEO vs AEO vs GEO</a>.</p>
+<h2>Which writing habits help a person and a summary?</h2>
 <ul>
 <li>Define jargon at first use.</li>
-<li>Use tables when you are actually comparing.</li>
-<li>Keep names consistent. Do not call the same product three things.</li>
-<li>Separate “Google’s documentation says” from “in my experience” and from “this is a guess.”</li>
+<li>Use a table when you are comparing, not as decoration.</li>
+<li>Keep one name per product.</li>
+<li>Separate “the documentation says,” “this is the rule on our site,” and “this is a guess.”</li>
 </ul>
-<div class="tip"><strong>Tip.</strong> Read the draft as if you were the person who clicked a citation and had ten seconds to see whether the quote was fair. If the answer is buried, move it.</div>
-<h2>Commodity content</h2>
-<p>Google’s guidance warns against commodity pages that restate what is already everywhere, including text a model could produce from other pages. If your draft could be regenerated without your notes, it is not ready. Add the part only you can: the constraint, the screenshot of your own setup, the criteria you use.</p>
-<h2>What not to do</h2>
-<p>Do not hide instructions for models in the page, publish hundreds of near-duplicate location pages, or claim a schema type you do not qualify for. Structured data should describe the visible content. It is not a request form for an AI citation.</p>`
+<p>Read the draft as the person who clicked a citation and has ten seconds. If the answer is buried, move it. If the draft could be regenerated from other pages with no notes of yours, it is not ready. Google’s helpful-content guidance warns against commodity pages, including text a model could produce from what is already published. Add the constraint, the criteria, or the setup only you can describe.</p>
+<h2>What should you refuse?</h2>
+<p>Do not hide instructions for models in the page. Do not publish hundreds of near-duplicate location pages. Do not claim a schema type you do not qualify for. Markup should describe the visible content. It is not a form that requests a citation. When a fact moves, <a href="/articles/update-old-content.html">edit the page</a>. A citation that preserves a stale step is worse than no citation.</p>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Does this guarantee a mention in ChatGPT or an AI Overview?</summary><p>No. Those products choose. This page is the standard for being a safe source if they retrieve you. Eligibility is not selection.</p></details>
+<details><summary>Should I write differently for Google and for other answer tools?</summary><p>Write one clear page. Google’s guide says its generative Search features use core ranking systems. A second, thinner version for “AI” splits the query and helps neither reader.</p></details>
+<details><summary>Can I use an assistant to draft it?</summary><p>Yes, after you write the question, the sources, and what you will not claim. Check every factual sentence against a page you open. The assistant is not the source.</p></details>
+</div>`
   },
   {
     slug: "best-seo-tools",
@@ -717,5 +782,6 @@ export const articles = [
 <p>Good jobs: turning a brief into a checklist, grouping queries you already exported, reminding you that a hosting article is a year old. Bad jobs: unsupervised posting, invented testimonials, and “research” that is a model remembering a blog post from training.</p>
 <h2>A buying rule</h2>
 <p>Pay for a tool when it removes a repeated step you can describe. Do not pay for a score that promises visibility in AI answers. If the vendor cannot say which system they affect and what they measured, you are buying a story.</p>`
-  }
+  },
+  ...nextArticles
 ];

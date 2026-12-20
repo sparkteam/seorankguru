@@ -4,6 +4,7 @@ export const author = {
   role: "Founder and editor",
   url: "/author/musfiqur-rahman-shohel/",
   email: "info@seorankguru.com",
+  formSubmitEmail: "sohelhoo@gmail.com",
   phone: "+88 01302 860166",
   location: "Banasree, Dhaka, Bangladesh",
   sameAs: [

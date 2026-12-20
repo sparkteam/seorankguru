@@ -23,6 +23,24 @@
     });
   }
 
+  var megaTimer = null;
+  document.querySelectorAll(".nav-item").forEach(function (item) {
+    if (!item.querySelector(".mega")) return;
+    item.addEventListener("pointerenter", function () {
+      clearTimeout(megaTimer);
+      document.querySelectorAll(".nav-item.is-open").forEach(function (open) {
+        if (open !== item) open.classList.remove("is-open");
+      });
+      item.classList.add("is-open");
+    });
+    item.addEventListener("pointerleave", function () {
+      clearTimeout(megaTimer);
+      megaTimer = setTimeout(function () {
+        item.classList.remove("is-open");
+      }, 320);
+    });
+  });
+
   function closeSearch() {
     if (!dialog) return;
     dialog.hidden = true;
@@ -180,7 +198,42 @@
         if (error) error.textContent = message;
         return;
       }
+
+      var action = form.getAttribute("action") || "";
+      if (action.indexOf("formsubmit.co/") === -1) {
+        if (error) error.textContent = "";
+        return;
+      }
+
+      event.preventDefault();
       if (error) error.textContent = "";
+
+      var isContact = !!form.querySelector("textarea[name=message]");
+      var title = form.getAttribute("data-success-title") || (isContact ? "Thanks — we got your message." : "Thanks for subscribing.");
+      var body = form.getAttribute("data-success-body") || (isContact
+        ? "We will reply to the email you entered."
+        : "Occasional practical notes on search and content.");
+      var endpoint = action.indexOf("/ajax/") === -1
+        ? action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/")
+        : action;
+      var payload = {};
+      new FormData(form).forEach(function (value, key) {
+        if (typeof value === "string") payload[key] = value;
+      });
+
+      form.classList.add("is-sent");
+      form.innerHTML = '<div class="form-success" role="status" tabindex="-1"><p class="form-success-title">' + escapeHtml(title) + "</p><p>" + escapeHtml(body) + "</p></div>";
+      var box = form.querySelector(".form-success");
+      if (box) box.focus();
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
     });
   });
 

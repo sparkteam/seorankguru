@@ -3,21 +3,25 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { author, menu, sections, pathways, resources, policies } from "./content/site.mjs";
 import { articles } from "./content/articles.mjs";
+import { covers } from "./content/covers.mjs";
+import { pillars } from "./content/pillars.mjs";
+import { clusters } from "./content/clusters.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = "https://seorankguru.com";
-const updated = "2026-12-12";
+const updated = "2026-12-14";
 
 const hubs = [];
 sections.forEach((section) => {
-  hubs.push({ ...section, path: section.href, parent: null, group: section.label });
+  hubs.push({ ...section, path: section.href, parent: null, group: section.label, guide: pillars[section.id] || null });
   section.children.forEach((child) => {
     hubs.push({
       ...child,
       path: section.href + child.slug + "/",
       parent: section,
       group: section.label,
-      sectionId: section.id
+      sectionId: section.id,
+      guide: clusters[`${section.id}/${child.slug}`] || null
     });
   });
 });
@@ -134,11 +138,10 @@ function mark() {
 }
 
 function newsletterForm(id, compact) {
-  return `<form class="form" action="https://formsubmit.co/${author.email}" method="post" data-validate>
+  return `<form class="form" action="https://formsubmit.co/${author.formSubmitEmail}" method="post" data-validate data-success-title="Thanks for subscribing." data-success-body="Occasional practical notes on search and content. You can stay on this page.">
     <input type="hidden" name="_subject" value="SEO Rank Guru newsletter">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="${site}/newsletter/subscribed/">
     <div class="hp" aria-hidden="true"><label>Company<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
     ${compact ? "" : `<label for="${id}">Email address</label>`}
     <div class="form-row">
@@ -214,12 +217,13 @@ function footer() {
       <a href="/content-updates/">Content updates</a>
     </div>
   </footer>
-  <script src="/js/site.js?v=2" defer></script>`;
+  <script src="/js/site.js?v=7" defer></script>`;
 }
 
-function layout({ title, description, path, body, graph, robots, current }) {
+function layout({ title, description, path, body, graph, robots, current, image, imageAlt, ogType }) {
   const canonical = site + path;
   const fullTitle = path === "/" ? title : `${title} | SEO Rank Guru`;
+  const ogImage = image ? `${site}${image}` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -227,21 +231,27 @@ function layout({ title, description, path, body, graph, robots, current }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="${esc(robots || "noindex, nofollow")}">
   <link rel="canonical" href="${canonical}">
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${esc(ogType || "website")}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="SEO Rank Guru">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:site_name" content="SEO Rank Guru">${ogImage ? `
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="${esc(imageAlt || fullTitle)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">` : ""}
+  <meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}">${ogImage ? `
+  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image:alt" content="${esc(imageAlt || fullTitle)}">` : ""}
   <meta name="theme-color" content="#15803d">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=2">
+  <link rel="stylesheet" href="/css/site.css?v=8">
   <link rel="alternate" type="application/rss+xml" title="SEO Rank Guru" href="${site}/rss.xml">
   ${jsonLd(graph)}
 </head>
@@ -255,7 +265,10 @@ function layout({ title, description, path, body, graph, robots, current }) {
 
 function storyCard(article, lead) {
   return `<a class="story${lead ? " story-lead" : ""}" href="${article.url}">
-    <div class="story-fig"><span>${esc(article.category)}</span></div>
+    <div class="story-fig">
+      <img src="${article.coverSrc}" alt="${esc(article.coverAlt)}" width="1200" height="675" loading="${lead ? "eager" : "lazy"}" decoding="async">
+      <span>${esc(article.category)}</span>
+    </div>
     <div class="story-body">
       <h3>${esc(article.title)}</h3>
       <p>${esc(article.excerpt)}</p>
@@ -427,11 +440,32 @@ function home() {
   }));
 }
 
+function rich(text) {
+  return String(text ?? "").split(/(\[\[[^\]]+\]\])/g).map((part) => {
+    const match = part.match(/^\[\[(\/[^|\]]*)\|([^\]]+)\]\]$/);
+    if (!match) return esc(part);
+    return `<a href="${esc(match[1])}">${esc(match[2])}</a>`;
+  }).join("");
+}
+
+function guideHtml(guide, clusterHtml) {
+  const sectionsHtml = guide.sections.map((section) => {
+    const paragraphs = (section.paragraphs || []).map((paragraph) => `<p>${rich(paragraph)}</p>`).join("");
+    const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${rich(item)}</li>`).join("")}</ul>` : "";
+    return `<h2>${esc(section.heading)}</h2>${paragraphs}${bullets}`;
+  }).join("");
+  const table = guide.table ? `<h2>${esc(guide.table.heading)}</h2><div class="table-wrap"><table><thead><tr>${guide.table.headers.map((header) => `<th>${esc(header)}</th>`).join("")}</tr></thead><tbody>${guide.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${rich(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const faqs = guide.faqs?.length ? `<h2>Questions people ask</h2><div class="faq">${guide.faqs.map((item) => `<details><summary>${esc(item.q)}</summary><p>${rich(item.a)}</p></details>`).join("")}</div>` : "";
+  const sources = guide.sources?.length ? `<div class="sources"><h2>Sources</h2><ul>${guide.sources.map((source) => `<li><a href="${esc(source.url)}">${esc(source.title)}</a></li>`).join("")}</ul></div>` : "";
+  return sectionsHtml + table + clusterHtml + faqs + sources;
+}
+
 function hubPage(hub) {
   const parent = hub.parent;
+  const heading = hub.guide?.h1 || hub.title;
   const trail = parent
-    ? [{ name: "Home", href: "/" }, { name: parent.label, href: parent.href }, { name: hub.title, href: hub.path }]
-    : [{ name: "Home", href: "/" }, { name: hub.title, href: hub.path }];
+    ? [{ name: "Home", href: "/" }, { name: parent.label, href: parent.href }, { name: heading, href: hub.path }]
+    : [{ name: "Home", href: "/" }, { name: heading, href: hub.path }];
   const crumb = crumbs(trail);
   const sectionId = hub.id || hub.sectionId;
   const relatedArticles = articles.filter((article) => {
@@ -439,20 +473,30 @@ function hubPage(hub) {
     return article.hub === hub.path || article.tags.includes(hub.slug);
   });
   const children = hub.children || [];
+  const linked = `
+      ${children.length ? `<h2>${hub.guide ? "Topics in this pillar" : "In this section"}</h2><ul class="child-links">${children.map((child) => `<li><a href="${hub.href}${child.slug}/">${esc(child.title)}<span>${esc(child.description)}</span></a></li>`).join("")}</ul>` : ""}
+      ${relatedArticles.length ? `<h2>${hub.guide ? "Guides in this cluster" : "Guides"}</h2><ul class="child-links">${relatedArticles.map((article) => `<li><a href="${article.url}">${esc(article.title)}<span>${article.minutes} min read · Updated ${formatDate(article.updated)}</span></a></li>`).join("")}</ul>` : `<p class="note"><strong>A standalone tutorial for this URL is not published yet.</strong> ${parent ? `This page is the working guide. The <a href="${parent.href}">${esc(parent.label)}</a> pillar links the rest of the cluster.` : "New tutorials are added here as they are written."}</p>`}`;
+  const prose = hub.guide
+    ? guideHtml(hub.guide, linked)
+    : `${hub.intro.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}${linked}`;
+  const shaped = withToc(prose);
+  const pageTitle = hub.guide?.metaTitle || hub.title;
+  const pageDescription = hub.guide?.metaDescription || hub.description;
   const body = `
   <header class="page-hero"><div class="wrap">
     ${crumb.html}
     <p class="kicker">${esc(hub.group || hub.label)}</p>
-    <h1>${esc(hub.title)}</h1>
-    <p class="lede">${esc(hub.description)}</p>
+    <h1>${esc(heading)}</h1>
+    <p class="lede">${esc(hub.guide?.answer || hub.description)}</p>
+    ${hub.guide ? `<p class="byline"><span>By <a href="${author.url}">${esc(author.name)}</a></span><span>Updated ${formatDate(updated)}</span></p>` : ""}
   </div></header>
   <div class="wrap hub-layout">
     <article class="prose">
-      ${hub.intro.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
-      ${children.length ? `<h2>In this section</h2><ul class="child-links">${children.map((child) => `<li><a href="${hub.href}${child.slug}/">${esc(child.title)}<span>${esc(child.description)}</span></a></li>`).join("")}</ul>` : ""}
-      ${relatedArticles.length ? `<h2>Guides</h2><ul class="child-links">${relatedArticles.map((article) => `<li><a href="${article.url}">${esc(article.title)}<span>${article.minutes} min read · Updated ${formatDate(article.updated)}</span></a></li>`).join("")}</ul>` : `<p class="note"><strong>More guides are published on the parent topic.</strong> This hub explains the subject and links to the closest articles already on the site. New tutorials are added here as they are written.</p>`}
+      ${hub.guide ? `<details class="toc-mobile"><summary>On this page</summary>${shaped.items.map((item) => `<a href="#${item.id}">${esc(item.label)}</a>`).join("")}</details>` : ""}
+      ${shaped.html}
     </article>
     <aside>
+      ${hub.guide ? `<nav class="toc toc-desktop" aria-label="On this page"><p>On this page</p>${shaped.items.map((item) => `<a href="#${item.id}">${esc(item.label)}</a>`).join("")}</nav>` : ""}
       <p class="kicker">This hub covers</p>
       <ul class="cover-list">${hub.covers.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
     </aside>
@@ -464,18 +508,20 @@ function hubPage(hub) {
     name: article.title
   }));
   write(hub.path.slice(1) + "index.html", layout({
-    title: hub.title,
-    description: hub.description,
+    title: pageTitle,
+    description: pageDescription,
     path: hub.path,
+    robots: hub.guide ? "index, follow" : "noindex, nofollow",
     body,
     graph: [org(), websiteNode(), crumb.data, {
       "@type": "CollectionPage",
       "@id": site + hub.path + "#webpage",
       url: site + hub.path,
-      name: hub.title,
-      description: hub.description,
+      name: heading,
+      description: pageDescription,
       isPartOf: { "@id": `${site}/#website` },
       dateModified: updated,
+      ...(hub.guide ? { author: { "@type": "Person", name: author.name, url: site + author.url } } : {}),
       mainEntity: { "@type": "ItemList", itemListElement: list }
     }]
   }));
@@ -489,6 +535,10 @@ function prepareArticles() {
     article.minutes = readingTime(article.summary + article.body);
     article.url = `/articles/${article.slug}.html`;
     article.category = sections.find((section) => section.id === article.section)?.label || "Guide";
+    const cover = covers[article.slug];
+    if (!cover) throw new Error(`Missing cover for ${article.slug}`);
+    article.coverSrc = `/assets/covers/${cover.file}`;
+    article.coverAlt = cover.alt;
   });
 }
 
@@ -518,7 +568,7 @@ function articlePage(article) {
     <article class="prose">
       <details class="toc-mobile"><summary>On this page</summary>${tocLinks}</details>
       <figure class="article-figure">
-        <svg viewBox="0 0 800 220" role="img" aria-label="${esc(article.figure)}"><rect width="800" height="220" fill="#F8FAFC"/><rect x="32" y="36" width="8" height="148" fill="#15803D"/><text x="60" y="78" fill="#111827" font-family="Manrope,sans-serif" font-size="28" font-weight="700">${esc(article.category)}</text><text x="60" y="118" fill="#64748B" font-family="Manrope,sans-serif" font-size="16">${esc(article.figure)}</text><rect x="60" y="146" width="120" height="6" fill="#16A34A"/></svg>
+        <img src="${article.coverSrc}" alt="${esc(article.coverAlt)}" width="1200" height="675" decoding="async">
         <figcaption>${esc(article.figure)}</figcaption>
       </figure>
       ${disclosure}
@@ -542,11 +592,16 @@ function articlePage(article) {
     title: article.title,
     description: article.description,
     path: article.url,
+    robots: article.index ? "index, follow" : "noindex, nofollow",
     body,
+    image: article.coverSrc,
+    imageAlt: article.coverAlt,
+    ogType: "article",
     graph: [org(), websiteNode(), crumb.data, {
       "@type": "BlogPosting",
       headline: article.title,
       description: article.description,
+      image: site + article.coverSrc,
       datePublished: article.published,
       dateModified: article.updated,
       author: { "@type": "Person", name: author.name, url: site + author.url },
@@ -737,11 +792,10 @@ function contactPage() {
         <li><strong>Location</strong>${esc(author.location)}</li>
       </ul>
     </div>
-    <form class="form" action="https://formsubmit.co/${author.email}" method="post" data-validate>
+    <form class="form" action="https://formsubmit.co/${author.formSubmitEmail}" method="post" data-validate data-success-title="Thanks — we got your message." data-success-body="We will reply to the email you entered.">
       <input type="hidden" name="_subject" value="SEO Rank Guru contact">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="${site}/contact/sent/">
       <div class="hp" aria-hidden="true"><label>Company<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <label for="name">Name</label><input id="name" name="name" required autocomplete="name">
       <label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
@@ -749,7 +803,7 @@ function contactPage() {
       <label for="message">Message</label><textarea id="message" name="message" required></textarea>
       <p class="form-error" data-form-error role="alert"></p>
       <button class="btn btn-primary" type="submit">Send message</button>
-      <p class="fine">The form is delivered by FormSubmit to ${author.email}. The first submission may ask that inbox to confirm the address.</p>
+      <p class="fine">The form is delivered to ${author.formSubmitEmail}.</p>
     </form>
   </div>`;
   write("contact/index.html", layout({
@@ -807,7 +861,7 @@ function notice(path, title, description, text) {
 }
 
 function rss() {
-  const items = [...articles].sort((a, b) => b.published.localeCompare(a.published)).map((article) => `<item><title>${esc(article.title)}</title><link>${site}${article.url}</link><guid>${site}${article.url}</guid><pubDate>${new Date(article.updated).toUTCString()}</pubDate><description>${esc(article.excerpt)}</description></item>`).join("");
+  const items = [...articles].sort((a, b) => b.published.localeCompare(a.published)).map((article) => `<item><title>${esc(article.title)}</title><link>${site}${article.url}</link><guid>${site}${article.url}</guid><pubDate>${new Date(article.updated).toUTCString()}</pubDate><description>${esc(article.excerpt)}</description><enclosure url="${site}${article.coverSrc}" type="image/webp"/></item>`).join("");
   write("rss.xml", `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>SEO Rank Guru</title><link>${site}/</link><description>Practical guides on SEO, AI search, blogging, and digital growth.</description>${items}</channel></rss>`);
 }
 
@@ -858,7 +912,13 @@ write("404.html", layout({
 const index = [];
 function addIndex(entry) { index.push(entry); }
 articles.forEach((article) => addIndex({ title: article.title, url: article.url, text: article.excerpt, type: "Guide", category: article.category }));
-hubs.forEach((hub) => addIndex({ title: hub.title, url: hub.path, text: hub.description, type: "Hub", category: hub.group || hub.label }));
+hubs.forEach((hub) => addIndex({
+  title: hub.guide?.h1 || hub.title,
+  url: hub.path,
+  text: hub.guide ? [hub.guide.answer, ...hub.guide.sections.map((section) => section.heading), ...hub.guide.faqs.map((item) => item.q)].join(" ") : hub.description,
+  type: "Hub",
+  category: hub.group || hub.label
+}));
 resources.forEach((resource) => addIndex({ title: resource.title, url: resource.path, text: resource.description, type: "Resource", category: resource.type }));
 [{ title: "About", url: "/about/", text: "About SEO Rank Guru", category: "About" }, { title: "Meet the author", url: author.url, text: author.summary, category: "Author" }, { title: "Contact", url: "/contact/", text: "Email SEO Rank Guru", category: "Contact" }, { title: "Newsletter", url: "/newsletter/", text: "Subscribe for practical notes", category: "Newsletter" }].forEach((page) => addIndex({ ...page, type: "Page" }));
 write("search-index.json", JSON.stringify(index));
@@ -915,6 +975,10 @@ const redirects = [
 ];
 write("_redirects", redirects.filter((line) => !line.includes(" 200")).join("\n") + "\n");
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
-write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/\n  X-Robots-Tag: noindex, nofollow\n\n/*/\n  X-Robots-Tag: noindex, nofollow\n\n/*.html\n  X-Robots-Tag: noindex, nofollow\n\n/css/*\n  Cache-Control: public, max-age=604800\n\n/js/*\n  Cache-Control: public, max-age=604800\n\n/assets/*\n  Cache-Control: public, max-age=2592000\n`);
+const indexablePaths = ["/seo/", "/ai-search/", "/blogging/", "/web/", "/marketing/"];
+const indexableHeaders = indexablePaths.map((path) => `${path}\n  ! X-Robots-Tag\n  X-Robots-Tag: index, follow\n\n${path}index.html\n  ! X-Robots-Tag\n  X-Robots-Tag: index, follow`).join("\n\n");
+const clusterHeaders = ["/seo/*/", "/ai-search/*/", "/blogging/*/", "/web/*/", "/marketing/*/"].map((path) => `${path}\n  ! X-Robots-Tag\n  X-Robots-Tag: index, follow`).join("\n\n");
+const articleHeaders = articles.filter((article) => article.index).map((article) => `/articles/${article.slug}.html\n  ! X-Robots-Tag\n  X-Robots-Tag: index, follow\n\n/articles/${article.slug}\n  ! X-Robots-Tag\n  X-Robots-Tag: index, follow`).join("\n\n");
+write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/\n  X-Robots-Tag: noindex, nofollow\n\n/*.html\n  X-Robots-Tag: noindex, nofollow\n\n${indexableHeaders}\n\n${clusterHeaders}\n\n${articleHeaders}\n\n/css/*\n  Cache-Control: public, max-age=604800\n\n/js/*\n  Cache-Control: public, max-age=604800\n\n/assets/*\n  Cache-Control: public, max-age=2592000\n`);
 
 console.log(`Built ${articles.length} articles, ${hubs.length} hubs, ${resources.length} resources.`);

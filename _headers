@@ -6,11 +6,228 @@
 /
   X-Robots-Tag: noindex, nofollow
 
-/*/
-  X-Robots-Tag: noindex, nofollow
-
 /*.html
   X-Robots-Tag: noindex, nofollow
+
+/seo/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/seo/index.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/ai-search/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/ai-search/index.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/blogging/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/blogging/index.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/web/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/web/index.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/marketing/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/marketing/index.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/seo/*/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/ai-search/*/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/blogging/*/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/web/*/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/marketing/*/
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-seo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-seo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/on-page-seo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/on-page-seo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-off-page-seo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-off-page-seo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/10-seo-best-practices.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/10-seo-best-practices
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/technical-seo-checklist.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/technical-seo-checklist
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/keyword-research.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/keyword-research
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/seo-vs-aeo-geo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/seo-vs-aeo-geo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-aeo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-aeo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-geo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/what-is-geo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/optimize-for-ai-search.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/optimize-for-ai-search
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/how-google-search-works.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/how-google-search-works
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/internal-linking.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/internal-linking
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/google-search-console.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/google-search-console
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/canonicals-and-duplicates.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/canonicals-and-duplicates
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/title-tags.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/title-tags
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/robots-txt.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/robots-txt
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/xml-sitemaps.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/xml-sitemaps
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/image-seo.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/image-seo
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/redirects.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/redirects
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/update-old-content.html
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+
+/articles/update-old-content
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
 
 /css/*
   Cache-Control: public, max-age=604800
